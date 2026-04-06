@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Muhammad Kamran | GHL Expert & Automation Specialist</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #050A0E;
+    --bg2: #0A1520;
+    --surface: #0F1E2D;
+    --accent: #00C2FF;
+    --accent2: #00FF9D;
+    --text: #E8F4F8;
+    --muted: #6A8FA8;
+    --border: rgba(0,194,255,0.15);
+  }
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { background: var(--bg); color: var(--text); font-family: 'DM Sans', sans-serif; overflow-x: hidden; cursor: none; }
+
+  .cursor { width: 12px; height: 12px; background: var(--accent); border-radius: 50%; position: fixed; top: 0; left: 0; pointer-events: none; z-index: 9999; mix-blend-mode: screen; }
+  .cursor-ring { width: 36px; height: 36px; border: 1.5px solid var(--accent); border-radius: 50%; position: fixed; top: 0; left: 0; pointer-events: none; z-index: 9998; opacity: 0.6; transition: width 0.3s, height 0.3s, border-color 0.3s; }
+  .cursor-ring.hover { width: 60px; height: 60px; border-color: var(--accent2); }
+
+  body::before { content: ''; position: fixed; inset: 0; background-image: linear-gradient(rgba(0,194,255,0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(0,194,255,0.03) 1px, transparent 1px); background-size: 60px 60px; pointer-events: none; z-index: 0; }
+
+  nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; padding: 20px 60px; display: flex; justify-content: space-between; align-items: center; backdrop-filter: blur(20px); background: rgba(5,10,14,0.88); border-bottom: 1px solid var(--border); }
+  .nav-logo { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 1.1rem; letter-spacing: 0.05em; }
+  .nav-logo span { color: var(--accent); }
+  .nav-links { display: flex; gap: 36px; list-style: none; }
+  .nav-links a { font-size: 0.85rem; font-weight: 500; color: var(--muted); text-decoration: none; letter-spacing: 0.08em; text-transform: uppercase; transition: color 0.3s; position: relative; }
+  .nav-links a::after { content: ''; position: absolute; bottom: -4px; left: 0; width: 0; height: 1px; background: var(--accent); transition: width 0.3s; }
+  .nav-links a:hover { color: var(--accent); }
+  .nav-links a:hover::after { width: 100%; }
+
+  #hero { min-height: 100vh; display: flex; align-items: center; padding: 120px 60px 80px; position: relative; z-index: 1; overflow: hidden; }
+  .orb { position: absolute; border-radius: 50%; filter: blur(100px); pointer-events: none; }
+  .orb1 { width: 500px; height: 500px; background: radial-gradient(circle, rgba(0,194,255,0.12), transparent 70%); top: -100px; right: -100px; animation: o1 8s ease-in-out infinite; }
+  .orb2 { width: 400px; height: 400px; background: radial-gradient(circle, rgba(0,255,157,0.08), transparent 70%); bottom: 0; left: 200px; animation: o2 10s ease-in-out infinite; }
+  @keyframes o1 { 0%,100%{transform:translate(0,0)} 50%{transform:translate(-40px,40px)} }
+  @keyframes o2 { 0%,100%{transform:translate(0,0)} 50%{transform:translate(30px,-30px)} }
+
+  .hero-content { max-width: 750px; z-index: 2; }
+  .hero-badge { display: inline-flex; align-items: center; gap: 8px; padding: 6px 16px; border: 1px solid var(--border); border-radius: 100px; font-size: 0.75rem; color: var(--accent); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 28px; background: rgba(0,194,255,0.05); opacity: 0; animation: fadeUp 0.8s ease 0.2s forwards; }
+  .hero-badge::before { content: ''; width: 6px; height: 6px; background: var(--accent2); border-radius: 50%; animation: pulse 2s infinite; }
+  @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.5;transform:scale(0.8)} }
+
+  h1.hero-name { font-family: 'Syne', sans-serif; font-size: clamp(3rem, 7vw, 5.5rem); font-weight: 800; line-height: 1.0; letter-spacing: -0.02em; margin-bottom: 16px; opacity: 0; animation: fadeUp 0.8s ease 0.4s forwards; }
+  .line1 { display: block; }
+  .line2 { display: block; background: linear-gradient(90deg, var(--accent), var(--accent2)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+
+  .hero-tagline { font-size: 1.1rem; color: var(--muted); line-height: 1.7; max-width: 520px; margin-bottom: 40px; font-weight: 300; opacity: 0; animation: fadeUp 0.8s ease 0.6s forwards; }
+  .hero-cta { display: flex; gap: 16px; flex-wrap: wrap; opacity: 0; animation: fadeUp 0.8s ease 0.8s forwards; }
+
+  .btn-primary { display: inline-flex; align-items: center; gap: 10px; padding: 14px 28px; background: var(--accent); color: var(--bg); font-family: 'Syne', sans-serif; font-weight: 700; font-size: 0.85rem; letter-spacing: 0.08em; text-transform: uppercase; text-decoration: none; border-radius: 4px; transition: transform 0.2s, box-shadow 0.2s; box-shadow: 0 0 30px rgba(0,194,255,0.3); }
+  .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 8px 40px rgba(0,194,255,0.45); }
+  .btn-outline { display: inline-flex; align-items: center; gap: 10px; padding: 14px 28px; border: 1px solid var(--border); color: var(--text); font-family: 'Syne', sans-serif; font-weight: 600; font-size: 0.85rem; letter-spacing: 0.08em; text-transform: uppercase; text-decoration: none; border-radius: 4px; transition: border-color 0.3s, color 0.3s, background 0.3s; }
+  .btn-outline:hover { border-color: var(--accent); color: var(--accent); background: rgba(0,194,255,0.05); }
+
+  .hero-stats { position: absolute; right: 60px; top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; gap: 24px; z-index: 2; opacity: 0; animation: fadeLeft 0.8s ease 1s forwards; }
+  .stat-card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 20px 28px; text-align: center; min-width: 140px; position: relative; overflow: hidden; }
+  .stat-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: linear-gradient(90deg, var(--accent), var(--accent2)); }
+  .stat-num { font-family: 'Syne', sans-serif; font-size: 2rem; font-weight: 800; color: var(--accent); display: block; line-height: 1; }
+  .stat-label { font-size: 0.72rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.1em; margin-top: 4px; }
+
+  .scroll-indicator { position: absolute; bottom: 40px; left: 60px; display: flex; align-items: center; gap: 12px; opacity: 0; animation: fadeUp 0.8s ease 1.2s forwards; z-index: 2; }
+  .scroll-line { width: 40px; height: 1px; background: var(--muted); position: relative; overflow: hidden; }
+  .scroll-line::after { content: ''; position: absolute; top: 0; left: -100%; width: 100%; height: 100%; background: var(--accent); animation: sline 2s ease-in-out infinite; }
+  @keyframes sline { 0%{left:-100%} 100%{left:100%} }
+  .scroll-text { font-size: 0.7rem; color: var(--muted); letter-spacing: 0.15em; text-transform: uppercase; }
+
+  section { padding: 100px 60px; position: relative; z-index: 1; }
+  .section-label { display: flex; align-items: center; gap: 12px; font-size: 0.72rem; color: var(--accent); letter-spacing: 0.2em; text-transform: uppercase; margin-bottom: 16px; }
+  .section-label::before { content: ''; width: 30px; height: 1px; background: var(--accent); }
+  .section-title { font-family: 'Syne', sans-serif; font-size: clamp(2rem, 4vw, 3rem); font-weight: 800; letter-spacing: -0.02em; line-height: 1.1; margin-bottom: 60px; }
+  .section-title em { font-style: normal; background: linear-gradient(90deg, var(--accent), var(--accent2)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+
+  #about { background: var(--bg2); }
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: start; }
+  .about-text p { font-size: 1.05rem; color: var(--muted); line-height: 1.8; margin-bottom: 20px; font-weight: 300; }
+  .about-text p strong { color: var(--text); font-weight: 500; }
+  .tools-title { font-family: 'Syne', sans-serif; font-size: 0.8rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--muted); margin-bottom: 20px; }
+  .tools-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .tool-chip { display: flex; align-items: center; gap: 10px; padding: 12px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; font-size: 0.85rem; font-weight: 500; transition: border-color 0.3s, transform 0.2s; cursor: default; }
+  .tool-chip:hover { border-color: var(--accent); transform: translateX(4px); }
+  .dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; display: inline-block; }
+
+  .expertise-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .expertise-card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 36px 30px; position: relative; overflow: hidden; transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s; cursor: default; }
+  .expertise-card::before { content: ''; position: absolute; inset: 0; background: linear-gradient(135deg, rgba(0,194,255,0.04), transparent); opacity: 0; transition: opacity 0.3s; }
+  .expertise-card:hover { transform: translateY(-8px); border-color: rgba(0,194,255,0.3); box-shadow: 0 20px 60px rgba(0,0,0,0.4); }
+  .expertise-card:hover::before { opacity: 1; }
+  .card-icon { width: 52px; height: 52px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; margin-bottom: 20px; }
+  .card-num { position: absolute; top: 24px; right: 24px; font-family: 'Syne', sans-serif; font-size: 3.5rem; font-weight: 800; color: rgba(255,255,255,0.03); line-height: 1; }
+  .card-title { font-family: 'Syne', sans-serif; font-size: 1.15rem; font-weight: 700; margin-bottom: 12px; }
+  .card-desc { font-size: 0.9rem; color: var(--muted); line-height: 1.7; }
+
+  #experience { background: var(--bg2); }
+  .timeline { position: relative; padding-left: 32px; }
+  .timeline::before { content: ''; position: absolute; left: 0; top: 8px; bottom: 0; width: 1px; background: linear-gradient(to bottom, var(--accent), transparent); }
+  .timeline-item { position: relative; margin-bottom: 48px; opacity: 0; transform: translateX(-20px); transition: opacity 0.6s, transform 0.6s; }
+  .timeline-item.visible { opacity: 1; transform: translateX(0); }
+  .timeline-dot { position: absolute; left: -37px; top: 6px; width: 12px; height: 12px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 12px var(--accent); }
+  .timeline-dot.current { background: var(--accent2); box-shadow: 0 0 12px var(--accent2); }
+  .timeline-meta { display: flex; align-items: center; gap: 12px; margin-bottom: 8px; }
+  .timeline-date { font-size: 0.75rem; color: var(--accent); letter-spacing: 0.1em; text-transform: uppercase; background: rgba(0,194,255,0.08); border: 1px solid rgba(0,194,255,0.2); padding: 3px 10px; border-radius: 100px; }
+  .timeline-company { font-size: 0.8rem; color: var(--muted); }
+  .timeline-role { font-family: 'Syne', sans-serif; font-size: 1.3rem; font-weight: 700; margin-bottom: 10px; }
+  .timeline-desc { font-size: 0.9rem; color: var(--muted); line-height: 1.7; max-width: 600px; }
+
+  .projects-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .project-card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; overflow: hidden; transition: transform 0.3s, box-shadow 0.3s; cursor: default; }
+  .project-card:hover { transform: translateY(-6px); box-shadow: 0 24px 48px rgba(0,0,0,0.4); }
+  .project-thumb { height: 180px; display: flex; align-items: center; justify-content: center; font-size: 2.5rem; position: relative; overflow: hidden; }
+  .project-thumb::after { content: 'SCREENSHOT COMING SOON'; position: absolute; bottom: 10px; left: 12px; font-size: 0.62rem; color: var(--muted); letter-spacing: 0.15em; font-family: 'Syne', sans-serif; }
+  .project-body { padding: 24px; }
+  .project-tag { font-size: 0.68rem; color: var(--accent); letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 8px; }
+  .project-title { font-family: 'Syne', sans-serif; font-size: 1rem; font-weight: 700; margin-bottom: 8px; }
+  .project-desc { font-size: 0.85rem; color: var(--muted); line-height: 1.6; }
+
+  #contact { background: var(--bg2); }
+  .contact-inner { max-width: 700px; margin: 0 auto; text-align: center; }
+  .contact-inner .section-label { justify-content: center; }
+  .contact-inner .section-label::before { display: none; }
+  .contact-lead { font-size: 1.1rem; color: var(--muted); line-height: 1.8; margin-bottom: 48px; }
+  .contact-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 40px; text-align: left; }
+  .contact-card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 20px 24px; display: flex; align-items: center; gap: 16px; text-decoration: none; color: var(--text); transition: border-color 0.3s, transform 0.2s; }
+  .contact-card:hover { border-color: var(--accent); transform: translateY(-3px); }
+  .contact-card-icon { width: 44px; height: 44px; border-radius: 10px; background: rgba(0,194,255,0.1); border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; font-size: 1.2rem; flex-shrink: 0; }
+  .contact-card-label { font-size: 0.72rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 3px; }
+  .contact-card-value { font-size: 0.9rem; font-weight: 500; }
+
+  footer { padding: 32px 60px; border-top: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; z-index: 1; position: relative; }
+  .footer-copy { font-size: 0.8rem; color: var(--muted); }
+  .footer-copy span { color: var(--accent); }
+
+  @keyframes fadeUp { from{opacity:0;transform:translateY(30px)} to{opacity:1;transform:translateY(0)} }
+  @keyframes fadeLeft { from{opacity:0;transform:translate(30px,-50%)} to{opacity:1;transform:translate(0,-50%)} }
+  .reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.7s ease, transform 0.7s ease; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 2px; }
+
+  @media (max-width: 900px) {
+    nav { padding: 16px 24px; }
+    .nav-links { display: none; }
+    #hero { padding: 100px 24px 80px; }
+    .hero-stats { display: none; }
+    section { padding: 70px 24px; }
+    .about-grid, .expertise-grid, .projects-grid { grid-template-columns: 1fr; }
+    footer { padding: 24px; flex-direction: column; gap: 12px; text-align: center; }
+    .contact-cards { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<nav>
+  <div class="nav-logo">MK<span>.</span></div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#expertise">Expertise</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<section id="hero">
+  <div class="orb orb1"></div>
+  <div class="orb orb2"></div>
+  <div class="hero-content">
+    <div class="hero-badge">Available for Projects</div>
+    <h1 class="hero-name">
+      <span class="line1">Muhammad</span>
+      <span class="line2">Kamran</span>
+    </h1>
+    <p class="hero-tagline">GHL Expert · Automation Specialist · AI Agent Developer building streamlined, automated workflows that save time and scale businesses.</p>
+    <div class="hero-cta">
+      <a href="#contact" class="btn-primary">
+        Get in Touch
+        <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+      </a>
+      <a href="#expertise" class="btn-outline">View Work</a>
+    </div>
+  </div>
+  <div class="hero-stats">
+    <div class="stat-card"><span class="stat-num" data-count="2">0</span><div class="stat-label">Years Experience</div></div>
+    <div class="stat-card"><span class="stat-num" data-count="50">0</span><div class="stat-label">Projects Done</div></div>
+    <div class="stat-card"><span class="stat-num" data-count="100">0</span><div class="stat-label">% Satisfaction</div></div>
+  </div>
+  <div class="scroll-indicator">
+    <div class="scroll-line"></div>
+    <span class="scroll-text">Scroll</span>
+  </div>
+</section>
+
+<section id="about">
+  <div class="section-label reveal">About</div>
+  <div class="section-title reveal">Building Systems That <em>Scale</em></div>
+  <div class="about-grid">
+    <div class="about-text reveal">
+      <p>With <strong>2 years of hands-on experience</strong>, I specialize in building streamlined, automated workflows that save time, reduce errors, and boost productivity for businesses of all sizes.</p>
+      <p>I've worked with <strong>agencies, startups, and entrepreneurs</strong> to transform chaotic operations into smooth, automated systems — allowing them to scale efficiently and focus on growth.</p>
+      <p>My background in <strong>Computer Science (COMSATS University, 2024)</strong> gives me a strong technical foundation to build reliable, scalable automation architectures that stand the test of time.</p>
+    </div>
+    <div class="reveal">
+      <div class="tools-title">Tech Stack & Tools</div>
+      <div class="tools-grid">
+        <div class="tool-chip"><span class="dot" style="background:#00C2FF"></span>GoHighLevel</div>
+        <div class="tool-chip"><span class="dot" style="background:#FF6B35"></span>Zapier</div>
+        <div class="tool-chip"><span class="dot" style="background:#00FF9D"></span>Make.com</div>
+        <div class="tool-chip"><span class="dot" style="background:#A78BFA"></span>ClickUp</div>
+        <div class="tool-chip"><span class="dot" style="background:#F59E0B"></span>Vapi.ai</div>
+        <div class="tool-chip"><span class="dot" style="background:#EC4899"></span>ActiveCampaign</div>
+        <div class="tool-chip"><span class="dot" style="background:#34D399"></span>CRM Automation</div>
+        <div class="tool-chip"><span class="dot" style="background:#60A5FA"></span>AI Agents</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="expertise">
+  <div class="section-label reveal">Expertise</div>
+  <div class="section-title reveal">What I <em>Do Best</em></div>
+  <div class="expertise-grid">
+    <div class="expertise-card reveal">
+      <span class="card-num">01</span>
+      <div class="card-icon" style="background:rgba(0,194,255,0.1);border:1px solid rgba(0,194,255,0.2)">🚀</div>
+      <div class="card-title">GoHighLevel (GHL)</div>
+      <p class="card-desc">CRM setup, workflow automation, lead nurturing, funnel optimization, and full white-label agency configurations.</p>
+    </div>
+    <div class="expertise-card reveal" style="transition-delay:0.1s">
+      <span class="card-num">02</span>
+      <div class="card-icon" style="background:rgba(0,255,157,0.1);border:1px solid rgba(0,255,157,0.2)">⚡</div>
+      <div class="card-title">Automation & Integration</div>
+      <p class="card-desc">Creating advanced integrations using Zapier and Make (Integromat) to connect apps and automate repetitive tasks seamlessly.</p>
+    </div>
+    <div class="expertise-card reveal" style="transition-delay:0.2s">
+      <span class="card-num">03</span>
+      <div class="card-icon" style="background:rgba(255,107,53,0.1);border:1px solid rgba(255,107,53,0.2)">🤖</div>
+      <div class="card-title">AI Agent Development</div>
+      <p class="card-desc">Building intelligent AI voice agents with Vapi.ai for automated calls, lead qualification, and 24/7 customer engagement.</p>
+    </div>
+    <div class="expertise-card reveal" style="transition-delay:0.3s">
+      <span class="card-num">04</span>
+      <div class="card-icon" style="background:rgba(167,139,250,0.1);border:1px solid rgba(167,139,250,0.2)">📋</div>
+      <div class="card-title">ClickUp Management</div>
+      <p class="card-desc">Workflow design, process optimization, and task automation for teams — creating systems that actually get used.</p>
+    </div>
+    <div class="expertise-card reveal" style="transition-delay:0.4s">
+      <span class="card-num">05</span>
+      <div class="card-icon" style="background:rgba(236,72,153,0.1);border:1px solid rgba(236,72,153,0.2)">📧</div>
+      <div class="card-title">ActiveCampaign</div>
+      <p class="card-desc">Email marketing automation, CRM pipelines, segmentation, and drip campaigns that convert leads into clients.</p>
+    </div>
+    <div class="expertise-card reveal" style="transition-delay:0.5s">
+      <span class="card-num">06</span>
+      <div class="card-icon" style="background:rgba(52,211,153,0.1);border:1px solid rgba(52,211,153,0.2)">📈</div>
+      <div class="card-title">Digital Marketing</div>
+      <p class="card-desc">Strategy, funnel building, lead generation, and campaign management across all major digital channels.</p>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="section-label reveal">Experience</div>
+  <div class="section-title reveal">Career <em>Journey</em></div>
+  <div class="timeline">
+    <div class="timeline-item">
+      <div class="timeline-dot current"></div>
+      <div class="timeline-meta"><span class="timeline-date">June 2024 – Present</span><span class="timeline-company">Adapt Media Agency</span></div>
+      <div class="timeline-role">GHL Expert | Automation Expert</div>
+      <p class="timeline-desc">Leading automation architecture and GHL implementation for agency clients. Building complex multi-step workflows, AI voice agent integrations, and CRM systems that drive measurable business outcomes.</p>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-meta"><span class="timeline-date">2024</span><span class="timeline-company">Adapt Media Agency</span></div>
+      <div class="timeline-role">Marketing Specialist</div>
+      <p class="timeline-desc">Digital marketing strategy, campaign management, and funnel optimization for agency clients across multiple industries.</p>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-meta"><span class="timeline-date">Sep 2020 – May 2024</span><span class="timeline-company">COMSATS University Islamabad</span></div>
+      <div class="timeline-role">BSc Computer Science</div>
+      <p class="timeline-desc">Earned a Bachelor's degree in Computer Science, building a strong technical foundation in software systems, data structures, and programming.</p>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="section-label reveal">Projects</div>
+  <div class="section-title reveal">Featured <em>Work</em></div>
+  <div class="projects-grid">
+    <div class="project-card reveal">
+      <div class="project-thumb" style="background:linear-gradient(135deg,#0A1520,#0F2A3D)">🏗️</div>
+      <div class="project-body">
+        <div class="project-tag">GoHighLevel · Automation</div>
+        <div class="project-title">Agency CRM Full Setup</div>
+        <p class="project-desc">End-to-end GHL CRM implementation with automated lead nurturing sequences and funnel optimization.</p>
+      </div>
+    </div>
+    <div class="project-card reveal" style="transition-delay:0.1s">
+      <div class="project-thumb" style="background:linear-gradient(135deg,#0A1520,#1A2A0D)">🤖</div>
+      <div class="project-body">
+        <div class="project-tag">Vapi.ai · AI Agent</div>
+        <div class="project-title">AI Voice Agent System</div>
+        <p class="project-desc">Intelligent voice agent for automated lead qualification and 24/7 appointment booking via phone calls.</p>
+      </div>
+    </div>
+    <div class="project-card reveal" style="transition-delay:0.2s">
+      <div class="project-thumb" style="background:linear-gradient(135deg,#0A1520,#2A1A0D)">⚡</div>
+      <div class="project-body">
+        <div class="project-tag">Make.com · Zapier</div>
+        <div class="project-title">Multi-App Integration Hub</div>
+        <p class="project-desc">Complex multi-step automation connecting 12+ apps to eliminate manual data entry across business workflows.</p>
+      </div>
+    </div>
+  </div>
+  <p class="reveal" style="text-align:center;color:var(--muted);margin-top:36px;font-size:0.85rem;letter-spacing:0.08em">📸 Share your project screenshots to replace placeholders with real previews.</p>
+</section>
+
+<section id="contact">
+  <div class="contact-inner">
+    <div class="section-label reveal">Contact</div>
+    <div class="section-title reveal">Let's <em>Work Together</em></div>
+    <p class="contact-lead reveal">Ready to automate, optimize, or scale your business operations? Let's connect and build something great.</p>
+    <div class="contact-cards reveal">
+      <a href="mailto:kamranbaloch0625@gmail.com" class="contact-card">
+        <div class="contact-card-icon">✉️</div>
+        <div><div class="contact-card-label">Email</div><div class="contact-card-value">kamranbaloch0625@gmail.com</div></div>
+      </a>
+      <a href="https://www.linkedin.com/in/muhammadkamran-408312376" target="_blank" class="contact-card">
+        <div class="contact-card-icon">💼</div>
+        <div><div class="contact-card-label">LinkedIn</div><div class="contact-card-value">muhammad-kamran</div></div>
+      </a>
+    </div>
+    <a href="mailto:kamranbaloch0625@gmail.com" class="btn-primary reveal" style="display:inline-flex;margin:0 auto">
+      Start a Conversation
+      <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+    </a>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-copy">© 2025 <span>Muhammad Kamran</span>. All rights reserved.</div>
+  <div class="footer-copy">GHL Expert · Automation Specialist · Lahore, Pakistan</div>
+</footer>
+
+<script>
+  const cursor = document.getElementById('cursor');
+  const ring = document.getElementById('cursorRing');
+  let mx = 0, my = 0, rx = 0, ry = 0;
+
+  document.addEventListener('mousemove', e => {
+    mx = e.clientX; my = e.clientY;
+    cursor.style.transform = `translate(${mx - 6}px, ${my - 6}px)`;
+  });
+
+  (function animateRing() {
+    rx += (mx - rx - 18) * 0.12;
+    ry += (my - ry - 18) * 0.12;
+    ring.style.transform = `translate(${rx}px, ${ry}px)`;
+    requestAnimationFrame(animateRing);
+  })();
+
+  document.querySelectorAll('a, button, .expertise-card, .tool-chip, .project-card').forEach(el => {
+    el.addEventListener('mouseenter', () => ring.classList.add('hover'));
+    el.addEventListener('mouseleave', () => ring.classList.remove('hover'));
+  });
+
+  const revealObs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => revealObs.observe(el));
+
+  const tlObs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) setTimeout(() => e.target.classList.add('visible'), 200); });
+  }, { threshold: 0.2 });
+  document.querySelectorAll('.timeline-item').forEach(el => tlObs.observe(el));
+
+  const cntObs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (!e.isIntersecting) return;
+      const target = parseInt(e.target.dataset.count);
+      const suffix = target === 100 ? '%' : '+';
+      let v = 0;
+      const step = target / 60;
+      const iv = setInterval(() => {
+        v += step;
+        if (v >= target) { e.target.textContent = target + suffix; clearInterval(iv); }
+        else e.target.textContent = Math.floor(v) + suffix;
+      }, 20);
+      cntObs.unobserve(e.target);
+    });
+  }, { threshold: 0.5 });
+  document.querySelectorAll('[data-count]').forEach(el => cntObs.observe(el));
+
+  window.addEventListener('scroll', () => {
+    document.querySelector('nav').style.boxShadow = window.scrollY > 40 ? '0 4px 40px rgba(0,0,0,0.4)' : 'none';
+  });
+</script>
+</body>
+</html>
